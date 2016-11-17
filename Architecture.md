@@ -1,3 +1,3 @@
 This is where architecture should go.
 
-![image name](img/component-diagram.svg)
+![image name](img/component-diagram.png)
