@@ -10,7 +10,7 @@ For further details about the project requirements, consult the [README page of 
 
 The following diagram lays out the process topology of the project:
 
-<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/master/doc/process-topology.svg' width=300>
+<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/v0.2/doc/process-topology.svg' width=300>
 
 ## Processes
 
@@ -25,25 +25,25 @@ The project consists of the following processes:
 The processes communicate using the following protocols:
 
 - the *Database* uses [sqlite3](https://sqlite.org/), which is directly managed by Python's [sqlite3](https://docs.python.org/2/library/sqlite3.html) library;
-- the *Raspberry Pi* communicates with the *Backend* using [RPyC](https://rpyc.readthedocs.io/en/latest/), a Python implementation of RMI;
-- the *Web frontend* communicates with the *Backend* using **REST** services.
+- the *Raspberry Pi* and *Web frontends* both communicate using the same **REST** service.
 
 # Components
 
 The following diagram presents the main components per process:
 
-<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/master/doc/component-diagram.svg' width=600>
+<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/v0.2/doc/component-diagram.svg' width=600>
 
 The components' descriptions:
 
-- **Server**
+- **Common**
   - *Entities* - the model classes we store in the database and expose for the services;
+  - *REST Client* - contains Python helper methods to access REST endpoints on a server;
+- **Server**
   - *DAO* - takes care of CRUD operations with the database for the model objects;
-  - *RPyC Service* - service layer accessible through RPyC; only exposes necessary methods;
   - *REST Service* - service layer accessible through http; serves static web-pages and connects REST API endpoints to the DAOs;
 - **RPi client**
   - *Sensor DSP* - collects and quantizes data from sensors;
-  - *Data Broadcast* - takes collected data and publishes to server through the *RPyC Service*;
+  - *Data Broadcast* - takes collected data and publishes to server through the *REST Service*;
 - **Web client**
   - *View* - the static HTML/CSS webpage served by the *REST Service*;
   - *ViewModel* - observable JavaScript representation of the model classes in the server;
@@ -53,7 +53,7 @@ The components' descriptions:
 
 1. Use [Python](https://www.python.org/) for the backend and RPi frontend.
 1. Use [sqlite](https://sqlite.org/) in file-based mode as database.
-1. Expose 2 types of connections for server: [RPyC](https://rpyc.readthedocs.io/) for Python clients, and [Flask](http://flask.pocoo.org) with REST for web clients.
+1. Use a [Flask](http://flask.pocoo.org) Python server with a RESTful service for both clients.
 1. RPi client uses the [RPi.GPIO library](https://pypi.python.org/pypi/RPi.GPIO) to gather sensor readings.
 1. Web client uses [Bootstrap](http://getbootstrap.com/) for CSS, [jQuery](https://jquery.com/) for asynchronous server calls and [Knockout.js](knockoutjs.com/) for data binding.
 1. Web client managed with [Grunt](http://gruntjs.com/).
