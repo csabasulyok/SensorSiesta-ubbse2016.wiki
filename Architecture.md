@@ -10,7 +10,7 @@ For further details about the project requirements, consult the [README page of 
 
 The following diagram lays out the process topology of the project:
 
-<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/master/doc/process-topology.sv' width=300>
+<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/master/doc/process-topology.svg' width=300>
 
 ## Processes
 
@@ -32,7 +32,7 @@ The processes communicate using the following protocols:
 
 The following diagram presents the main components per process:
 
-<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/master/doc/component-diagram.sv' width=600>
+<img src='https://cdn.rawgit.com/csabasulyok/SensorSiesta-ubbse2016/master/doc/component-diagram.svg' width=600>
 
 The components' descriptions:
 
