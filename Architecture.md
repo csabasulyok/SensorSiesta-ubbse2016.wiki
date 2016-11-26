@@ -54,6 +54,7 @@ The components' descriptions:
 1. Use [Python](https://www.python.org/) for the backend and RPi frontend.
 1. Use [sqlite](https://sqlite.org/) in file-based mode as database.
 1. Use a [Flask](http://flask.pocoo.org) Python server with a RESTful service for both clients.
+1. Use [SqlAlchemy](http://www.sqlalchemy.org) together with [Flask-SqlAlchemy](http://flask-sqlalchemy.pocoo.org) to connect RESTful services with database.
 1. RPi client uses the [RPi.GPIO library](https://pypi.python.org/pypi/RPi.GPIO) to gather sensor readings.
 1. Web client uses [Bootstrap](http://getbootstrap.com/) for CSS, [jQuery](https://jquery.com/) for asynchronous server calls and [Knockout.js](knockoutjs.com/) for data binding.
 1. Web client managed with [Grunt](http://gruntjs.com/).
